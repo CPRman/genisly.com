@@ -1,0 +1,24 @@
+{
+  "name": "Genisly — Inventing what's next.",
+  "short_name": "Genisly",
+  "description": "Genisly — Inventing what's next. An independent Seattle software studio and computing lab.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#f6f6f4",
+  "icons": [
+    {
+      "src": "/brand/genisly-mark-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
