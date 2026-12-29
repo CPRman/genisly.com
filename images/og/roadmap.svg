@@ -9,8 +9,8 @@
   <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#E0E0DC" stroke-width="2"/>
   <circle cx="116" cy="120" r="9" fill="#E13A2A"/>
   <text x="142" y="126" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" letter-spacing="4" fill="#4D5158">GENISLY COMPANY ROADMAP</text>
-  <text x="106" y="290" font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="700" fill="#111214">Verified Development Stages</text>
-  <text x="106" y="360" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#4D5158">Research → In Development → Testing → Beta → Available</text>
+  <text x="106" y="290" font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="700" fill="#111214">Official Release Status System</text>
+  <text x="106" y="360" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#4D5158">Available · Public Preview · Beta · Active Development · Research · Planned</text>
   <line x1="106" y1="450" x2="1094" y2="450" stroke="#E0E0DC" stroke-width="2"/>
   <text x="106" y="512" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#111214">GENISLY</text>
   <text x="1094" y="512" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" fill="#3A6B84">genisly.com</text>
