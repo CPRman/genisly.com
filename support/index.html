@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Product-specific support, installation guides, troubleshooting, license recovery information, bug reports, feature requests, and beta applications."
+      content="Get help with Genisly Hub installation, troubleshooting, licensing questions, bug reports, feature requests, and beta testing applications."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#eeeeeb" />
@@ -17,25 +17,140 @@
     <meta property="og:site_name" content="Genisly" />
     <meta property="og:url" content="https://genisly.com/support/" />
     <meta property="og:title" content="Genisly Support Center — Installation, FAQs &amp; Direct Contact" />
-    <meta property="og:description" content="Product-specific support, installation guides, troubleshooting, license recovery information, bug reports, feature requests, and beta applications." />
-    <meta property="og:image" content="https://genisly.com/images/og/support.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:description" content="Get help with Genisly Hub installation, troubleshooting, licensing questions, bug reports, feature requests, and beta testing applications." />
+    <meta property="og:image" content="https://genisly.com/images/og/support.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta property="og:image:alt" content="Genisly: Direct Studio Support." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Genisly Support Center — Installation, FAQs &amp; Direct Contact" />
-    <meta name="twitter:description" content="Product-specific support, installation guides, troubleshooting, license recovery information, bug reports, feature requests, and beta applications." />
-    <meta name="twitter:image" content="https://genisly.com/images/og/support.svg" />
-    <meta name="twitter:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta name="twitter:description" content="Get help with Genisly Hub installation, troubleshooting, licensing questions, bug reports, feature requests, and beta testing applications." />
+    <meta name="twitter:image" content="https://genisly.com/images/og/support.jpg" />
+    <meta name="twitter:image:alt" content="Genisly: Direct Studio Support." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "FAQPage",
+      "@type": "Organization",
+      "@id": "https://genisly.com/#organization",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "logo": "https://genisly.com/brand/genisly-mark-1024.png",
+      "sameAs": [
+        "https://github.com/genisly",
+        "https://x.com/genislylabs",
+        "https://www.linkedin.com/company/genisly"
+      ],
+      "email": "invest@genisly.com",
+      "slogan": "Inventing what's next.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Seattle",
+        "addressRegion": "WA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://genisly.com/#website",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "publisher": {
+        "@id": "https://genisly.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://genisly.com/support/#webpage",
       "name": "Genisly Support Center",
-      "url": "https://genisly.com/support/"
+      "description": "Get help with Genisly Hub installation, troubleshooting, licensing questions, bug reports, feature requests, and beta testing applications.",
+      "url": "https://genisly.com/support/",
+      "isPartOf": {
+        "@id": "https://genisly.com/#website"
+      },
+      "publisher": {
+        "@id": "https://genisly.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://genisly.com/support/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I sign up for beta testing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For BASES, apply at bases.site. For GemTrail, Elivanna, Chris Coder, or CiViLX Video Studio, fill in a support request form. It prepares your application, and you send it to beta@genisly.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which games and apps can I test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BASES has open applications, with Android testers prioritized. GemTrail is an Android beta. Elivanna, Chris Coder, and CiViLX Video Studio are earlier in development, so a request is an expression of interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after I request access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Requests are reviewed by the studio. Invitations depend on whether a build is ready to test, and access is not guaranteed. BASES sends invitations by email. For everything else, the studio replies by email."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a tester do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the build, notice what feels wrong, and report it clearly: what you did, what you expected, and what happened. Include your device and build number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platforms are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It varies by product. BASES is being built for Windows and Android. Chris Coder, CiViLX Video Studio, Genisly Drone Organizer, ECHOES, and BATTLES are Windows projects. Elivanna and GemTrail are Android projects. CiViLX Media Streamer spans Windows, Android, and Android Auto. A listed platform is a build target, not a public release."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my GemTrail coordinates private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GemTrail is designed around private mineral locations, and mining-claim coordinates are never published here. Testing requests never need them, so leave coordinates out of any message you send."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set up a BASES dedicated server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The dedicated server runs on Windows and is being developed for LAN and internet play. Its Server Controller handles configuration, instances, and player counts. There is no public setup guide yet. Send a support request and include your Windows version and network setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the software cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genisly plans one-time purchases with permanent licenses for purchased versions and no mandatory subscriptions. Genisly Hub is free. Genisly Drone Organizer, currently in active development, has a free edition and a Pro edition at $24.99 one-time. GemTrail, currently in beta, has a free edition, a $9.99 Pro lifetime one-time purchase, and a $1.99 founding-supporter option. Purchases open at release, and nothing is sold on this site. The Windows Footage Workflow Consultation service is $149 and is booked by inquiry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reach the studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For beta access, bugs, and product questions, write to beta@genisly.com. For investment and partnership, write to invest@genisly.com. The forms here prepare the message for you."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -49,7 +164,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Genisly Support Center",
+          "name": "Support Center",
           "item": "https://genisly.com/support/"
         }
       ]
@@ -58,8 +173,12 @@
 }
     </script>
     <title>Genisly Support Center — Installation, FAQs &amp; Direct Contact</title>
-    <script type="module" crossorigin src="/assets/index-Czqity5Q.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CtcVZb_6.css">
+    <script type="module" crossorigin src="/assets/index-DoOPFIby.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-CU1MWjoB.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D8zmJfoR.css">
+  <link rel="modulepreload" crossorigin href="/assets/Phase2Router-8rLcS7XL.js">
+    <link rel="modulepreload" crossorigin href="/assets/searchIndex-BejI8ACX.js">
   </head>
   <body>
     <div id="root"></div>

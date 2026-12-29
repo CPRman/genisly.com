@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="undefined"
+      content="Free browser video storage calculator. Estimate the GB, GiB, and TB needed for 4K, 6K, and 8K shoots by bitrate, audio rate, duration, and camera count."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#eeeeeb" />
@@ -16,27 +16,59 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Genisly" />
     <meta property="og:url" content="https://genisly.com/tools/video-storage-calculator/" />
-    <meta property="og:title" content="undefined | Genisly Tools" />
-    <meta property="og:description" content="undefined" />
-    <meta property="og:image" content="https://genisly.com/images/og/tools.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:title" content="Video Storage Calculator — 4K &amp; 8K Shoot Space | Genisly Tools" />
+    <meta property="og:description" content="Free browser video storage calculator. Estimate the GB, GiB, and TB needed for 4K, 6K, and 8K shoots by bitrate, audio rate, duration, and camera count." />
+    <meta property="og:image" content="https://genisly.com/images/og/tools.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta property="og:image:alt" content="Genisly: 25 Free Browser Tools." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="undefined | Genisly Tools" />
-    <meta name="twitter:description" content="undefined" />
-    <meta name="twitter:image" content="https://genisly.com/images/og/tools.svg" />
-    <meta name="twitter:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta name="twitter:title" content="Video Storage Calculator — 4K &amp; 8K Shoot Space | Genisly Tools" />
+    <meta name="twitter:description" content="Free browser video storage calculator. Estimate the GB, GiB, and TB needed for 4K, 6K, and 8K shoots by bitrate, audio rate, duration, and camera count." />
+    <meta name="twitter:image" content="https://genisly.com/images/og/tools.jpg" />
+    <meta name="twitter:image:alt" content="Genisly: 25 Free Browser Tools." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://genisly.com/#organization",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "logo": "https://genisly.com/brand/genisly-mark-1024.png",
+      "sameAs": [
+        "https://github.com/genisly",
+        "https://x.com/genislylabs",
+        "https://www.linkedin.com/company/genisly"
+      ],
+      "email": "invest@genisly.com",
+      "slogan": "Inventing what's next.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Seattle",
+        "addressRegion": "WA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://genisly.com/#website",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "publisher": {
+        "@id": "https://genisly.com/#organization"
+      }
+    },
+    {
       "@type": "WebApplication",
+      "name": "Video Storage Calculator",
+      "description": "Free browser video storage calculator. Estimate the GB, GiB, and TB needed for 4K, 6K, and 8K shoots by bitrate, audio rate, duration, and camera count.",
       "url": "https://genisly.com/tools/video-storage-calculator/",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any (Local Web Browser)",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -45,6 +77,28 @@
       "publisher": {
         "@id": "https://genisly.com/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://genisly.com/tools/video-storage-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Windows show less space than my drive label?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drive makers advertise decimal gigabytes (1 GB = 1,000,000,000 bytes), while Windows reports binary gibibytes (1 GiB = 1,073,741,824 bytes). A 1 TB drive shows roughly 931 GiB in Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does 4K 60fps always take twice as much space as 4K 30fps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the camera doubles the bitrate. Many consumer cameras increase bitrate by 30%–50% at 60fps rather than doubling it, so always check your camera bitrate spec."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -64,6 +118,7 @@
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "Video Storage",
           "item": "https://genisly.com/tools/video-storage-calculator/"
         }
       ]
@@ -71,9 +126,13 @@
   ]
 }
     </script>
-    <title>undefined | Genisly Tools</title>
-    <script type="module" crossorigin src="/assets/index-Czqity5Q.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CtcVZb_6.css">
+    <title>Video Storage Calculator — 4K &amp; 8K Shoot Space | Genisly Tools</title>
+    <script type="module" crossorigin src="/assets/index-DoOPFIby.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-CU1MWjoB.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D8zmJfoR.css">
+  <link rel="modulepreload" crossorigin href="/assets/Phase2Router-8rLcS7XL.js">
+    <link rel="modulepreload" crossorigin href="/assets/searchIndex-BejI8ACX.js">
   </head>
   <body>
     <div id="root"></div>

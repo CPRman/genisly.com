@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="undefined"
+      content="Calculate the required video encoding bitrate in Mbps and kbps to fit a video of any length into a target file size, accounting for audio bitrate."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#eeeeeb" />
@@ -16,27 +16,59 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Genisly" />
     <meta property="og:url" content="https://genisly.com/tools/video-bitrate-calculator/" />
-    <meta property="og:title" content="undefined | Genisly Tools" />
-    <meta property="og:description" content="undefined" />
-    <meta property="og:image" content="https://genisly.com/images/og/tools.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:title" content="Video Bitrate Calculator — Target File Size to Mbps | Genisly Tools" />
+    <meta property="og:description" content="Calculate the required video encoding bitrate in Mbps and kbps to fit a video of any length into a target file size, accounting for audio bitrate." />
+    <meta property="og:image" content="https://genisly.com/images/og/tools.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta property="og:image:alt" content="Genisly: 25 Free Browser Tools." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="undefined | Genisly Tools" />
-    <meta name="twitter:description" content="undefined" />
-    <meta name="twitter:image" content="https://genisly.com/images/og/tools.svg" />
-    <meta name="twitter:image:alt" content="The Genisly mark and name. Independent software, Seattle." />
+    <meta name="twitter:title" content="Video Bitrate Calculator — Target File Size to Mbps | Genisly Tools" />
+    <meta name="twitter:description" content="Calculate the required video encoding bitrate in Mbps and kbps to fit a video of any length into a target file size, accounting for audio bitrate." />
+    <meta name="twitter:image" content="https://genisly.com/images/og/tools.jpg" />
+    <meta name="twitter:image:alt" content="Genisly: 25 Free Browser Tools." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://genisly.com/#organization",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "logo": "https://genisly.com/brand/genisly-mark-1024.png",
+      "sameAs": [
+        "https://github.com/genisly",
+        "https://x.com/genislylabs",
+        "https://www.linkedin.com/company/genisly"
+      ],
+      "email": "invest@genisly.com",
+      "slogan": "Inventing what's next.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Seattle",
+        "addressRegion": "WA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://genisly.com/#website",
+      "name": "Genisly",
+      "url": "https://genisly.com/",
+      "publisher": {
+        "@id": "https://genisly.com/#organization"
+      }
+    },
+    {
       "@type": "WebApplication",
+      "name": "Video Bitrate Calculator",
+      "description": "Calculate the required video encoding bitrate in Mbps and kbps to fit a video of any length into a target file size, accounting for audio bitrate.",
       "url": "https://genisly.com/tools/video-bitrate-calculator/",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any (Local Web Browser)",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -45,6 +77,28 @@
       "publisher": {
         "@id": "https://genisly.com/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://genisly.com/tools/video-bitrate-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I use CBR or 2-pass VBR with this bitrate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For hitting a predictable file size while maximizing visual quality in complex scenes, use 2-pass VBR with the calculated value as your average target bitrate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I leave headroom for container overhead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — MP4 and MKV muxing typically add 1%–3% overhead. Subtracting 2%–3% from your target file size guarantees the final file stays under the cap."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -64,6 +118,7 @@
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "Video Bitrate",
           "item": "https://genisly.com/tools/video-bitrate-calculator/"
         }
       ]
@@ -71,9 +126,13 @@
   ]
 }
     </script>
-    <title>undefined | Genisly Tools</title>
-    <script type="module" crossorigin src="/assets/index-Czqity5Q.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CtcVZb_6.css">
+    <title>Video Bitrate Calculator — Target File Size to Mbps | Genisly Tools</title>
+    <script type="module" crossorigin src="/assets/index-DoOPFIby.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-CU1MWjoB.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D8zmJfoR.css">
+  <link rel="modulepreload" crossorigin href="/assets/Phase2Router-8rLcS7XL.js">
+    <link rel="modulepreload" crossorigin href="/assets/searchIndex-BejI8ACX.js">
   </head>
   <body>
     <div id="root"></div>
