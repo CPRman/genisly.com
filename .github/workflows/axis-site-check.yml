@@ -1,4 +1,4 @@
-name: Axis 4.2 public download checks
+name: Axis 4.4 public download checks
 on:
   push:
     branches: [main]
@@ -18,24 +18,24 @@ jobs:
         run: |
           set -eu
           for f in assets/index-CS0oPKAh.js assets/Phase2Router-D9YEivIc.js assets/products-DPaoagow.js; do node --input-type=module --check < "$f"; done
-          curl -fSL --retry 2 --max-time 60 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' -o /tmp/Axis-4.2.cmd
-          echo 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed  /tmp/Axis-4.2.cmd' | sha256sum --check
-          curl -fSL --retry 2 --max-time 30 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.sha256' -o /tmp/Axis-4.2.sha256
-          grep -F 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed' /tmp/Axis-4.2.sha256
+          curl -fSL --retry 2 --max-time 60 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.4/Axis-4.4.cmd' -o /tmp/Axis-4.4.cmd
+          echo '8dd2077d9c09e2e8a8988f4d50008842d23e97d6eea4e1ba8c9e7004afe1f347  /tmp/Axis-4.4.cmd' | sha256sum --check
+          curl -fSL --retry 2 --max-time 30 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.4/Axis-4.4.sha256' -o /tmp/Axis-4.4.sha256
+          grep -F '8dd2077d9c09e2e8a8988f4d50008842d23e97d6eea4e1ba8c9e7004afe1f347' /tmp/Axis-4.4.sha256
       - name: Wait for public website and check download routes
         run: |
           set -eu
           for i in $(seq 1 24); do
             curl -fsSL --max-time 10 "https://genisly.com/axis/?check=${GITHUB_SHA}" -o /tmp/axis.html || true
-            if grep -Fq 'Axis-4.2.cmd' /tmp/axis.html; then break; fi
+            if grep -Fq 'Axis-4.4.cmd' /tmp/axis.html; then break; fi
             sleep 5
           done
-          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' /tmp/axis.html
+          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.4/Axis-4.4.cmd' /tmp/axis.html
           curl -fsSL --max-time 20 "https://genisly.com/downloads/?check=${GITHUB_SHA}" -o /tmp/downloads.html
-          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' /tmp/downloads.html
-          curl -fsSL --max-time 20 'https://genisly.com/assets/products-DPaoagow.js?m=axis42' -o /tmp/products.js
-          grep -Fq 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed' /tmp/products.js
-          for route in / /hub/ /bases/ /bases-beta/; do curl -fLsS --max-time 20 -o /dev/null "https://genisly.com$route"; echo "OK $route"; done
+          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.4/Axis-4.4.cmd' /tmp/downloads.html
+          curl -fsSL --max-time 20 'https://genisly.com/assets/products-DPaoagow.js?m=axis44' -o /tmp/products.js
+          grep -Fq '8dd2077d9c09e2e8a8988f4d50008842d23e97d6eea4e1ba8c9e7004afe1f347' /tmp/products.js
+          for route in / /hub/ /axis/ /downloads/ /bases/ /bases-beta/ /products/battles/ /software/ /games/; do curl -fLsS --max-time 20 -o /dev/null "https://genisly.com$route"; echo "OK $route"; done
           for external in 'https://apps.microsoft.com/detail/9PHF9MDSZ560' 'https://store.steampowered.com/dev/genisly'; do
             code=$(curl -LsS --max-time 25 -o /dev/null -w '%{http_code}' "$external" || true)
             echo "External storefront HTTP $code $external"
@@ -46,12 +46,14 @@ jobs:
           /tmp/axis-audit/node_modules/.bin/playwright install chromium
           node - <<'JS'
           const { chromium }=require('/tmp/axis-audit/node_modules/playwright');
-          const expected='https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd';
+          const expected='https://github.com/genislycom-creator/downloads/releases/download/axis-4.4/Axis-4.4.cmd';
           (async()=>{const browser=await chromium.launch({headless:true});try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
             const page=await browser.newPage({viewport});
             for(const path of ['/axis/','/downloads/','/']){
-              await page.goto('https://genisly.com'+path+'?audit=axis42',{waitUntil:'domcontentloaded',timeout:30000});
+              await page.goto('https://genisly.com'+path+'?audit=axis44',{waitUntil:'domcontentloaded',timeout:30000});
               await page.locator('a[href="'+expected+'"]').first().waitFor({state:'visible',timeout:20000});
+              const direct=await page.locator('a[href]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href).filter(u=>/\.(cmd|exe|zip|apk|msi|msix)(?:\?|$)/i.test(u)))]);
+              for(const url of direct) {if(url!==expected) {const response=await page.request.get(url,{timeout:30000});if(!response.ok())throw new Error('Broken direct download '+url+' '+response.status());}console.log('Download link '+url);}
               console.log('PASS '+viewport.width+' '+path+' verified direct download link');
             }
             await page.close();
