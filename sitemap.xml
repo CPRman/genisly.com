@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://genisly.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://genisly.com/media/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://genisly.com/axis/</loc>
@@ -296,4 +296,5 @@
     <loc>https://genisly.com/products/gemtrail/</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
+  <url><loc>https://genisly.com/media/2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
