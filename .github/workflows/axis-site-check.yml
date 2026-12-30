@@ -1,0 +1,59 @@
+name: Axis 4.2 public download checks
+on:
+  push:
+    branches: [main]
+    paths: ['axis/index.html', 'downloads/index.html', 'assets/products-DPaoagow.js', '.github/workflows/axis-site-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate site asset syntax and published binary
+        run: |
+          set -eu
+          for f in assets/index-CS0oPKAh.js assets/Phase2Router-D9YEivIc.js assets/products-DPaoagow.js; do node --input-type=module --check < "$f"; done
+          curl -fSL --retry 2 --max-time 60 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' -o /tmp/Axis-4.2.cmd
+          echo 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed  /tmp/Axis-4.2.cmd' | sha256sum --check
+          curl -fSL --retry 2 --max-time 30 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.sha256' -o /tmp/Axis-4.2.sha256
+          grep -F 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed' /tmp/Axis-4.2.sha256
+      - name: Wait for public website and check download routes
+        run: |
+          set -eu
+          for i in $(seq 1 24); do
+            curl -fsSL --max-time 10 "https://genisly.com/axis/?check=${GITHUB_SHA}" -o /tmp/axis.html || true
+            if grep -Fq 'Axis-4.2.cmd' /tmp/axis.html; then break; fi
+            sleep 5
+          done
+          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' /tmp/axis.html
+          curl -fsSL --max-time 20 "https://genisly.com/downloads/?check=${GITHUB_SHA}" -o /tmp/downloads.html
+          grep -F 'https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd' /tmp/downloads.html
+          curl -fsSL --max-time 20 'https://genisly.com/assets/products-DPaoagow.js?m=axis42' -o /tmp/products.js
+          grep -Fq 'a1f1210287c8d16c687e382d96597bb1472a30857f086863c9de9d3e8fadb3ed' /tmp/products.js
+          for route in / /hub/ /bases/ /bases-beta/; do curl -fLsS --max-time 20 -o /dev/null "https://genisly.com$route"; echo "OK $route"; done
+          for external in 'https://apps.microsoft.com/detail/9PHF9MDSZ560' 'https://store.steampowered.com/dev/genisly'; do
+            code=$(curl -LsS --max-time 25 -o /dev/null -w '%{http_code}' "$external" || true)
+            echo "External storefront HTTP $code $external"
+          done
+      - name: Check rendered desktop and mobile download links
+        run: |
+          npm install --prefix /tmp/axis-audit playwright --no-audit --no-fund
+          /tmp/axis-audit/node_modules/.bin/playwright install chromium
+          node - <<'JS'
+          const { chromium }=require('/tmp/axis-audit/node_modules/playwright');
+          const expected='https://github.com/genislycom-creator/downloads/releases/download/axis-4.2/Axis-4.2.cmd';
+          (async()=>{const browser=await chromium.launch({headless:true});try{for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+            const page=await browser.newPage({viewport});
+            for(const path of ['/axis/','/downloads/','/']){
+              await page.goto('https://genisly.com'+path+'?audit=axis42',{waitUntil:'domcontentloaded',timeout:30000});
+              await page.locator('a[href="'+expected+'"]').first().waitFor({state:'visible',timeout:20000});
+              console.log('PASS '+viewport.width+' '+path+' verified direct download link');
+            }
+            await page.close();
+          }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
