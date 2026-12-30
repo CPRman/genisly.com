@@ -37,3 +37,30 @@ img[src*="/images/studio/"]:is([src$="echoes.webp"],[src$="aerix.webp"],[src$="p
 #artwork a[download]:has(img)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 37%,#ffffff30 49%,transparent 61%);transform:translateX(-110%)}
 #artwork a[download]:is(:hover,:focus-visible)::after{transform:translateX(110%);transition:transform 1s ease}
 }
+.gs-store{min-height:80px}
+.gs-store span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.gs-store small{line-height:1.4}
+.gs-store b{font-family:Arial,sans-serif}
+.gs-store:active{background:#1c3045}
+#artwork{scroll-margin-top:105px}
+#artwork a[download]:has(img){background:#ffffffdb;color:#151c26}
+#artwork a[download]:not(:has(img)){max-width:100%;white-space:normal;text-align:center}
+@media(max-width:760px){
+.hero-copy{background:linear-gradient(#f8fafbe8,#f6f6f4ac 77%,transparent)}
+.hero .hero-title{font-size:clamp(2.25rem,10vw,3.65rem);line-height:.98}
+.gs-stores{padding:15px 16px 22px;gap:10px}
+.gs-store{box-shadow:0 4px 12px #080d1418;min-height:74px}
+.gs-store .gs-icon{width:44px;height:44px}
+.gs-store strong{font-size:17px}
+.gs-store small{font-size:13px}
+.gs-store b{display:none}
+.gs-store:active,#artwork a[download]:active{transform:scale(.985)}
+#artwork a[download]:has(img){padding:7px 7px 12px}
+.launcher[aria-label="Open the Genisly concierge"]{width:44px;height:44px;min-height:44px;justify-content:center;padding:0;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#111c2b;color:white;font-size:0;gap:0}
+.launcher .hal-dot{display:none}
+.launcher[aria-label="Open the Genisly concierge"]:after{content:"";width:20px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 76%,45% 76%,15% 100%,15% 76%,0 76%)}
+header button{min-height:40px;min-width:40px}
+input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+#updates .tile-static{background:#fffffff2}
+}
+@media(prefers-reduced-motion:reduce){.gs-store:active,#artwork a[download]:active{transform:none}html{scroll-behavior:auto!important}.ticker-track,.hero-drift,.hal-pulse{animation:none!important}}
