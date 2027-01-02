@@ -112,9 +112,25 @@ for(let i=0;i<40;i++){let b=document.createElement('div');b.className='bubble';b
  $('#drive').onclick=e=>{let on=$('.pilot').classList.toggle('drive');$('#mode').textContent=(on?'Android Auto':'Android')+' · Interactive illustration';e.target.textContent=on?'Back to phone':'Switch to Android Auto'}
 
 const demoAreas=['#inside','#inside + .demoBar','#largeKeys','#phoneDemo']
+const freeze=$('#freezeTour')
+function resumeTour(){
+ if(!tour||!tour.frozen)return
+ tour.delay+=performance.now()-tour.pauseTime
+ for(const anim of tour.frozen)if(anim.playState==='paused')anim.play()
+ tour.frozen=null
+ freeze.textContent='Pause tour'
+}
+freeze.onclick=()=>{
+ if(!tour)return
+ if(tour.frozen)return resumeTour()
+ tour.pauseTime=performance.now()
+ tour.frozen=box.getAnimations({subtree:true}).filter(a=>a.playState==='running')
+ for(const a of tour.frozen)a.pause()
+ freeze.textContent='Resume tour'
+}
 function endTour(){
  if(!tour)return
- clearInterval(tour.timer)
+ resumeTour();clearInterval(tour.timer)
  const state=tour
  tour=null
  ;({list,page,now,picks,playing,initial,time}=state)
@@ -124,7 +140,7 @@ function endTour(){
  $('#inside').scrollLeft=state.scroll
  tourBar.hidden=true;tourStart.disabled=false
  draw()
- if(document.activeElement===tourEnd||document.activeElement===document.body)$('#inside').focus({preventScroll:true})
+ if(document.activeElement===freeze||document.activeElement===tourEnd||document.activeElement===document.body)$('#inside').focus({preventScroll:true})
 }
 tourEnd.onclick=endTour
 document.addEventListener('keydown',e=>{if(e.key==='Escape')endTour()})
@@ -132,13 +148,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)endTour()})
 tourStart.onclick=()=>{
  if(tour||busy)return
  const fig=$('#inside')
- tour={list,page,now,picks,playing,initial,time,zoom:fig.classList.contains('zoom'),scroll:fig.scrollLeft,bigQuery:query.value,smallQuery:$('.line input').value}
+ tour={delay:0,list,page,now,picks,playing,initial,time,zoom:fig.classList.contains('zoom'),scroll:fig.scrollLeft,bigQuery:query.value,smallQuery:$('.line input').value}
  fig.classList.toggle('zoom',false);fig.scrollLeft=0
  demoAreas.forEach(id=>$(id).inert=true)
  tourBar.hidden=false;tourStart.disabled=true
  query.value=$('.line input').value=''
  list=songs;page=0;picks=[];draw();select(songs[2])
- tourEnd.focus({preventScroll:true});tourBar.scrollIntoView({block:'start'})
+ freeze.focus({preventScroll:true});tourBar.scrollIntoView({block:'start'})
  const steps=[
  [0,'A3 · Meridian drops onto the turntable'],
  [2,'Flip forward to rack two',()=>flip(1)],
@@ -152,7 +168,8 @@ tourStart.onclick=()=>{
  ]
  const began=performance.now()
  function advance(){
- const elapsed=(performance.now()-began)/1000
+ if(tour.frozen)return
+ const elapsed=(performance.now()-began-tour.delay)/1000
  $('#tourTime').value=Math.min(16,elapsed)
  if(elapsed>=16)return endTour()
  if(!busy&&steps.length&&elapsed>=steps[0][0]){
@@ -176,5 +193,5 @@ $('#inside').addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();flip(e.key==='ArrowRight'?1:-1);$('#inside').focus({preventScroll:true})}
 })
 draw();if(motion)setTimeout(()=>{if(!tour&&initial&&playing&&time<3&&!picks.length){select(now);initial=true}},1650)
-setInterval(()=>{if(playing){if(($(".pilot progress").value=++time)>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
+setInterval(()=>{if(playing&&!tour?.frozen){if(($(".pilot progress").value=++time)>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
 })()
