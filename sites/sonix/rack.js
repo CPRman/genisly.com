@@ -57,7 +57,7 @@ function flip(dir){
  front.replaceWith(bank(page,side));back.classList.add('back')
  leaf.append(front,back);rack.append(leaf);update()
  const angles=[0,-0.0857,-0.2801,-0.6892,-1.4138,-2.5467,-4.171,-6.3574,-9.1629,-12.6292,-16.7818,-21.6292,-27.1629,-33.3574,-40.171,-47.5467,-55.4138,-63.6892,-72.2801,-81.0857,-90.0,-98.9143,-107.7199,-116.3108,-124.5862,-132.4533,-139.829,-146.6426,-152.8371,-158.3708,-163.2182,-167.3708,-170.8371,-173.6426,-175.829,-177.4533,-178.5862,-179.3108,-179.7199,-179.9143,-180.0,-179.1402,-179.1485,-179.6322,-179.8934,-179.6911,-179.753,-179.9262,-179.9365,-179.8963,-179.9325,-180]
- let a=leaf.animate(angles.map((deg,i)=>({transform:'rotateY('+(dir*deg)+'deg)',offset:(i<=40?i*15:600+(i-40)*16)/776})),{duration:776,fill:'forwards'})
+ let a=leaf.animate(angles.map((deg,i)=>({transform:'rotateY('+(dir*deg)+'deg)',offset:(i<=40?i*15:600+(i-40)*16)/776})),{duration:tour?.slow ? 3104 : 776,fill:'forwards'})
  activeTurn=a
  function settle(){
  if(activeTurn!==a)return
@@ -163,17 +163,26 @@ function endTour(){
 tourEnd.onclick=endTour
 document.addEventListener('keydown',e=>{if(e.key==='Escape')endTour()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)endTour()})
-tourStart.onclick=()=>{
+tourStart.onclick=()=>beginTour(false)
+const slowButton=$('#slowTurn')
+if(slowButton)slowButton.onclick=()=>beginTour(true)
+function beginTour(slow){
  if(tour||busy)return
  const fig=$('#inside')
- tour={delay:0,list,page,now,picks,playing,initial,time,zoom:fig.classList.contains('zoom'),scroll:fig.scrollLeft,bigQuery:query.value,smallQuery:$('.line input').value}
+ tour={slow,delay:0,list,page,now,picks,playing,initial,time,zoom:fig.classList.contains('zoom'),scroll:fig.scrollLeft,bigQuery:query.value,smallQuery:$('.line input').value}
  fig.classList.toggle('zoom',false);fig.scrollLeft=0
  demoAreas.forEach(id=>$(id).inert=true)
  tourBar.hidden=false;tourStart.disabled=true
  query.value=$('.line input').value=''
  list=songs;page=0;picks=[];draw();select(songs[2])
  freeze.focus({preventScroll:true});tourBar.scrollIntoView({block:'start'})
- const steps=[
+ const duration=slow?9:16
+ $('#tourTime').max=duration
+ const steps=slow?[
+ [0,'A3 · Meridian'],
+ [.8,'Rack 1 → 2 · Quarter speed',()=>flip(1)],
+ [4.8,'Rack 2 → 1 · Quarter speed',()=>flip(-1)]
+ ]:[
  [0,'A3 · Meridian drops onto the turntable'],
  [2,'Flip forward to rack two',()=>flip(1)],
  [3.3,'Queue B2 · Deep Blue',()=>{picks.push(songs[16]);update()}],
@@ -188,8 +197,8 @@ tourStart.onclick=()=>{
  function advance(){
  if(tour.frozen)return
  const elapsed=(performance.now()-began-tour.delay)/1000
- $('#tourTime').value=Math.min(16,elapsed)
- if(elapsed>=16)return endTour()
+ $('#tourTime').value=Math.min(duration,elapsed)
+ if(elapsed>=duration)return endTour()
  if(!busy&&steps.length&&elapsed>=steps[0][0]){
  const [,caption,action]=steps.shift()
  $('#tourText').textContent=caption
