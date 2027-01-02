@@ -44,8 +44,10 @@ function update(){paint();syncKeys()
  rack.querySelectorAll('.song').forEach(b=>{b.classList.toggle('active',!!now&&b.dataset.name===now);b.classList.toggle('queued',picks.includes(b.dataset.name))})
 }
 function draw(){rack.replaceChildren(bank(page,0),bank(page,1));update()}
+let queuedTurn=0,activeTurn=null
 function flip(dir){
- if(busy||pages()===1)return
+ if(pages()===1)return
+ if(busy){if(!tour&&pendingQuery===null)queuedTurn=dir;return}
  page=(page+dir+pages())%pages()
  if(!motion)return draw()
  busy=true
@@ -56,7 +58,15 @@ function flip(dir){
  leaf.append(front,back);rack.append(leaf);update()
  const angles=[0,-0.0857,-0.2801,-0.6892,-1.4138,-2.5467,-4.171,-6.3574,-9.1629,-12.6292,-16.7818,-21.6292,-27.1629,-33.3574,-40.171,-47.5467,-55.4138,-63.6892,-72.2801,-81.0857,-90.0,-98.9143,-107.7199,-116.3108,-124.5862,-132.4533,-139.829,-146.6426,-152.8371,-158.3708,-163.2182,-167.3708,-170.8371,-173.6426,-175.829,-177.4533,-178.5862,-179.3108,-179.7199,-179.9143,-180.0,-179.1402,-179.1485,-179.6322,-179.8934,-179.6911,-179.753,-179.9262,-179.9365,-179.8963,-179.9325,-180]
  let a=leaf.animate(angles.map((deg,i)=>({transform:'rotateY('+(dir*deg)+'deg)',offset:(i<=40?i*15:600+(i-40)*16)/776})),{duration:776,fill:'forwards'})
- a.finished.finally(()=>{busy=false;if(pendingQuery!==null){const term=pendingQuery;pendingQuery=null;filterSongs(term)}else draw()})
+ activeTurn=a
+ function settle(){
+ if(activeTurn!==a)return
+ activeTurn=null
+ const next=queuedTurn
+ queuedTurn=0
+ busy=false;if(pendingQuery!==null){const term=pendingQuery;pendingQuery=null;filterSongs(term)}else {draw();if(next)flip(next)}
+ }
+ a.finished.then(settle,settle)
 }
 function select(name){
  if(!name)return
@@ -77,7 +87,7 @@ $('#bigRandom').onclick=()=>$('#rand').click()
 let pendingQuery=null
 function filterSongs(term){
  query.value=$('.line input').value=term
- if(busy){pendingQuery=term;return}
+ if(busy){queuedTurn=0;pendingQuery=term;return}
  list=songs.filter(s=>s.toLowerCase().includes(term.trim().toLowerCase()))
  page=0;draw()
 }
@@ -131,6 +141,7 @@ freeze.onclick=()=>{
 function endTour(){
  if(!tour)return
  resumeTour();clearInterval(tour.timer)
+ if(activeTurn){activeTurn.cancel();activeTurn=null;busy=false;queuedTurn=0}
  const state=tour
  tour=null
  ;({list,page,now,picks,playing,initial,time}=state)
@@ -190,7 +201,7 @@ rack.addEventListener('touchend',e=>{
 },{passive:false})
 $('#inside').addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
- if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();flip(e.key==='ArrowRight'?1:-1);$('#inside').focus({preventScroll:true})}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(e.repeat&&busy)return;flip(e.key==='ArrowRight'?1:-1);$('#inside').focus({preventScroll:true})}
 })
 draw();if(motion)setTimeout(()=>{if(!tour&&initial&&playing&&time<3&&!picks.length){select(now);initial=true}},1650)
 setInterval(()=>{if(playing&&!tour?.frozen){if(($(".pilot progress").value=++time)>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
