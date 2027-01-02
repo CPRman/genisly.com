@@ -19,7 +19,7 @@ function update(){paint()
  $('#queue').innerHTML='UP NEXT · '+picks.length+' PICKS<br>'+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
  $('#status').textContent=(list.length?'Rack '+(page+1)+' of '+pages():'No matches')+' · '+(now?(playing?'':'Paused · ')+now:'Stopped')+(picks.length?' · Next up '+picks[0]:'')
  $('#play').textContent=playing?'PAUSE':'PLAY';box.classList.toggle('idle',!playing)
- rack.querySelectorAll('.song').forEach(b=>b.classList.toggle('active',!!now&&b.dataset.name===now))
+ rack.querySelectorAll('.song').forEach(b=>{b.classList.toggle('active',!!now&&b.dataset.name===now);b.classList.toggle('queued',picks.includes(b.dataset.name))})
 }
 function draw(){rack.replaceChildren(bank(page,0),bank(page,1));update()}
 function flip(dir){
