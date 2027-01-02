@@ -1,0 +1,10 @@
+Sonix brings the jukebox back to the home music collection
+
+Genisly is previewing Sonix, a personal music player built around founder Christopher Riley’s collection of more than 70,000 tracks. The Windows jukebox puts ten titles at a time under a red neon sign. Pick A1 through B5, turn the page, or search for a song by name.
+
+The Windows PC also serves the music. On Android, listeners can reorder tracks, save a queue and stream from their own library. Android Auto brings that collection into the car. Live streaming requires an awake, reachable PC.
+
+Sonix is in development. The preview includes a photograph of Windows build 0.5.75 and an Android screenshot showing the same track from both sides of the connection.
+
+Product preview: https://genisly.com/sites/sonix/
+Contact: https://genisly.com/support/

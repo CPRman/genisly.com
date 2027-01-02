@@ -1,0 +1,13 @@
+Launch preview
+
+What song would you put in slot A1? Sonix turns the music on your Windows PC into a neon jukebox. Flip through ten titles at a time, queue a favorite and bring your collection along on Android Auto. See the development preview at https://genisly.com/sites/sonix/
+
+Photo pair
+
+Find “Alice” on both screens. On the Windows jukebox you can see what’s playing on the phone. On Android you can see what comes next. https://genisly.com/sites/sonix/
+
+Image credits and alt text
+
+Credit Genisly. These are development images.
+Windows photo, build 0.5.75 — Red neon Sonix lettering above two columns of five song titles and illuminated A1 through B5 buttons.
+Android screenshot — The Sonix queue shows Alice playing at position eight of 100, with handles for reordering the next songs.
