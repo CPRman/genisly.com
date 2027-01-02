@@ -75,7 +75,7 @@ function select(name){
  $('.groove').animate([{translate:'0 -140%'},{translate:'0 -140%',offset:.33},{translate:'0 0',offset:.8},{translate:'0 -8%'},{translate:'0 0'}],680)
  $('.arm').animate([{rotate:'0deg'},{rotate:'19deg',offset:.23},{rotate:'19deg',offset:.55},{rotate:'0deg'}],1300)
  }}
-function skip(dir){if(dir===1&&picks.length)return select(picks.shift());select(songs[(songs.indexOf(now)+dir+songs.length)%songs.length])}
+function skip(dir){if(dir===1&&(picks.length||!now))return select(picks.shift()||list[0]||songs[0]);select(songs[(songs.indexOf(now)+dir+songs.length)%songs.length])}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>flip(+b.dataset.go))
 document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>skip(+b.dataset.skip))
 $('#stop').onclick=()=>{playing=false;now=null;time=0;update()}
@@ -98,12 +98,19 @@ for(const form of [$('.line'),$('#keySearch')]){
 }
 $('#zoom').onclick=e=>{let fig=$('#inside'),on=fig.classList.toggle('zoom');e.target.textContent=on?'Fit':'Enlarge';fig.scrollLeft=(fig.scrollWidth-fig.clientWidth)/2}
 for(let i=0;i<40;i++){let b=document.createElement('div');b.className='bubble';b.style[i%2?'left':'right']=(2+(i%5)*.8)+'%';b.style.animationDelay=-i*.73+'s';box.append(b)}
+function clock(){
+ $('.pilot progress').value=time
+ const label=$('#elapsed')
+ if(label)label.textContent=now?Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+' / 3:48':'–:––'
+}
  function paint(){
  $('#playing').textContent=now?'♫  '+now:'Stopped'
  $('#tracks').replaceChildren()
  $('#toggle').textContent=playing?'Pause':'Play'
- $('.pilot progress').value=time
- const upcoming=picks.length?picks:Array.from({length:4},(_,i)=>songs[(songs.indexOf(now)+1+i)%songs.length])
+ clock()
+ const upcoming=picks.length?picks:Array.from({length:4},(_,i)=>songs[((now?songs.indexOf(now)+1:Math.max(0,songs.indexOf(list[0])))+i)%songs.length])
+ const following=$('#following')
+ if(following)following.textContent=(!now?'Play · ':'Next · ')+(picks[0]||(!now?list[0]:null)||upcoming[0])
  $('#queueLabel').textContent=picks.length?'Your picks':'Next in the sample library'
  upcoming.forEach((song,index)=>{
  if(!song.toLowerCase().includes($('#find').value.toLowerCase()))return
@@ -204,5 +211,5 @@ $('#inside').addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(e.repeat&&busy)return;flip(e.key==='ArrowRight'?1:-1);$('#inside').focus({preventScroll:true})}
 })
 draw();if(motion)setTimeout(()=>{if(!tour&&initial&&playing&&time<3&&!picks.length){select(now);initial=true}},1650)
-setInterval(()=>{if(playing&&!tour?.frozen){if(($(".pilot progress").value=++time)>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
+setInterval(()=>{if(playing&&!tour?.frozen){time++;clock();if(time>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
 })()
