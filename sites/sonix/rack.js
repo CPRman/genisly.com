@@ -9,11 +9,11 @@ function bank(n,side){
  let name=list[n*10+side*5+i],btn=document.createElement('button')
  btn.className='song';btn.disabled=!name;btn.dataset.name=name||''
  btn.innerHTML='<span>'+(name||'—')+'</span><i>'+('AB'[side])+(i+1)+'</i>'
- btn.onclick=()=>{if(busy)return;if(initial||!playing||!now)select(name);else{picks.push(name);update()}}
+ btn.onclick=()=>{if(busy)return;if(initial||!now)select(name);else{picks.push(name);update()}}
  b.append(btn)
  }return b
 }
-function update(){
+function update(){paint()
  $('#screen').innerHTML=(now||'Choose a record')+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+'<br><span>Idle</span><br>Disconnected<br><span>Idle</span>'
  $('#count').textContent=list.length?page+1+' / '+pages():'No matches'
  $('#queue').innerHTML='UP NEXT · '+picks.length+' PICKS<br>'+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
@@ -24,7 +24,7 @@ function update(){
 function draw(){rack.replaceChildren(bank(page,0),bank(page,1));update()}
 function flip(dir){
  if(busy||pages()===1)return
- let old=page;page=(page+dir+pages())%pages()
+ page=(page+dir+pages())%pages()
  if(!motion)return draw()
  busy=true
  const f=dir>0,side=+f,leaf=document.createElement('div')
@@ -54,20 +54,18 @@ $('.line').onsubmit=e=>{e.preventDefault();if(!busy){list=songs.filter(s=>s.toLo
 $('.line').onreset=()=>{if(!busy){list=songs;page=0;draw()}}
 $('#zoom').onclick=e=>{let fig=$('#inside'),on=fig.classList.toggle('zoom');e.target.textContent=on?'Fit':'Enlarge';fig.scrollLeft=(fig.scrollWidth-fig.clientWidth)/2}
 for(let i=0;i<40;i++){let b=document.createElement('div');b.className='bubble';b.style[i%2?'left':'right']=(2+(i%5)*.8)+'%';b.style.animationDelay=-i*.73+'s';box.append(b)}
-draw();if(motion)setTimeout(()=>{if(initial&&playing&&time<3){select(now);initial=true}},1650)
-setInterval(()=>{if(playing){if(++time>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
-})()
-;(()=>{
- const $=s=>document.querySelector(s),q=['Meridian','Blue Hour','Vinyl Rain','Copper Sky','Last Ferry']
- let t=0,run=true
  function paint(){
- $('#playing').textContent='♫  '+q[0]
+ $('#playing').textContent=now?'♫  '+now:'Stopped'
  $('#tracks').replaceChildren()
- q.slice(1).forEach((song,index)=>{
+ $('#toggle').textContent=playing?'Pause':'Play'
+ $('.pilot progress').value=time
+ const upcoming=picks.length?picks:Array.from({length:4},(_,i)=>songs[(songs.indexOf(now)+1+i)%songs.length])
+ $('#queueLabel').textContent=picks.length?'Your picks':'Next in the sample library'
+ upcoming.forEach((song,index)=>{
  if(!song.toLowerCase().includes($('#find').value.toLowerCase()))return
- let row=document.createElement('div');row.className='track';row.innerHTML='<i></i>'+song+'<button>'+(index?'Move up':'Up next')+'</button>'
+ let row=document.createElement('div');row.className='track';row.innerHTML='<i></i>'+song+'<button>'+(index?'Play next':'Up next')+'</button>'
  let btn=row.querySelector('button');btn.disabled=!index;btn.onclick=()=>{
- let from=row.getBoundingClientRect().top;q.splice(index+1,1);q.splice(1,0,song);paint()
+ let from=row.getBoundingClientRect().top;picks=upcoming.slice();picks.splice(index,1);picks.unshift(song);update()
  let el=$('#tracks').firstChild
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{transform:'translateY('+(from-el.getBoundingClientRect().top)+'px)'},{transform:'none'}],360)
  };$('#tracks').append(row)
@@ -75,8 +73,22 @@ setInterval(()=>{if(playing){if(++time>=228)skip(1);else $('#screen').firstChild
  if(!$('#tracks').children.length)$('#tracks').textContent='No upcoming titles match.'
  }
  $('#find').oninput=paint
- $('#toggle').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Play'}
- $('#next').onclick=()=>{q.push(q.shift());$('.pilot progress').value=t=0;paint()}
+ $('#toggle').onclick=()=>$('#play').click()
+ $('#next').onclick=()=>skip(1)
  $('#drive').onclick=e=>{let on=$('.pilot').classList.toggle('drive');$('#mode').textContent=(on?'Android Auto':'Android')+' · Interactive illustration';e.target.textContent=on?'Back to phone':'Switch to Android Auto'}
- setInterval(()=>{if(run){$('.pilot progress').value=++t;if(t>=30)$('#next').click()}},1000);paint()
+
+let start
+rack.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+rack.addEventListener('touchend',e=>{
+ if(!start||$('#inside').classList.contains('zoom'))return
+ const point=e.changedTouches[0],dx=point.clientX-start.clientX,dy=point.clientY-start.clientY
+ start=null
+ if(Math.abs(dx)>38&&Math.abs(dx)>2*Math.abs(dy)){e.preventDefault();flip(dx<0?1:-1)}
+},{passive:false})
+$('#inside').addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();flip(e.key==='ArrowRight'?1:-1);$('#inside').focus({preventScroll:true})}
+})
+draw();if(motion)setTimeout(()=>{if(initial&&playing&&time<3&&!picks.length){select(now);initial=true}},1650)
+setInterval(()=>{if(playing){if(($(".pilot progress").value=++time)>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
 })()
