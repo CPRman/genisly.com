@@ -3,6 +3,26 @@ const $=s=>document.querySelector(s),box=$('#box'),rack=$('#rack'),motion=!match
 const songs='After Midnight|Copper Sky|Meridian|Vinyl Rain|Beneath the Pier|Last Ferry|Cobalt Avenue|Summer Circuit|Slow Signal|Homeward|Neon Orchard|Pine and Glass|Coast Highway|First Snow|Spin Cycle|City of Bridges|Deep Blue|Soft Landing|Signal Fire|Sunrise Drive|Meteor Garden|Tidal Pool|Velvet Sound|Amber Lane|Glass Harbor|Blue Hour|Past the Sound|Silver Lake|Echo Trail|Daybreak'.split('|')
 let list=songs,page=0,busy=false,now=songs[0],picks=[],playing=true,initial=true,time=0
 const pages=()=>Math.max(1,Math.ceil(list.length/10))
+const large=$('#largeKeys'),grid=$('#bigSongs'),query=$('#keySearch input')
+large.open=matchMedia('(max-width:690px)').matches
+for(let i=0;i<10;i++){
+ const key=document.createElement('button')
+ key.onclick=()=>{if(!busy)rack.querySelectorAll('.song')[i].click()}
+ grid.append(key)
+}
+function syncKeys(){
+ for(let i=0;i<10;i++){
+ const key=grid.children[i],name=list[page*10+i],code=(i<5?'A':'B')+(1+i%5)
+ const label=name||'—'
+ if(key.dataset.name!==label){key.innerHTML='<i>'+code+'</i><span>'+label+'</span>';key.dataset.name=label}
+ key.disabled=!name||busy
+ key.classList.toggle('current',!!name&&name===now)
+ key.classList.toggle('picked',picks.includes(name))
+ key.setAttribute('aria-label',code+' '+label+(name===now?' current':'')+(picks.includes(name)?' queued':''))
+ }
+ $('#bigPlay').textContent=playing?'Pause':'Play'
+ $('#bigRandom').disabled=!list.length
+}
 function bank(n,side){
  let b=document.createElement('div');b.className='bank'+(side?' right':'')
  for(let i=0;i<5;i++){
@@ -13,7 +33,7 @@ function bank(n,side){
  b.append(btn)
  }return b
 }
-function update(){paint()
+function update(){paint();syncKeys()
  $('#screen').innerHTML=(now||'Choose a record')+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+'<br><span>Idle</span><br>Disconnected<br><span>Idle</span>'
  $('#count').textContent=list.length?page+1+' / '+pages():'No matches'
  $('#queue').innerHTML='UP NEXT · '+picks.length+(picks.length===1?' PICK<br>':' PICKS<br>')+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
@@ -34,7 +54,7 @@ function flip(dir){
  leaf.append(front,back);rack.append(leaf);update()
  const angles=[0,-0.0857,-0.2801,-0.6892,-1.4138,-2.5467,-4.171,-6.3574,-9.1629,-12.6292,-16.7818,-21.6292,-27.1629,-33.3574,-40.171,-47.5467,-55.4138,-63.6892,-72.2801,-81.0857,-90.0,-98.9143,-107.7199,-116.3108,-124.5862,-132.4533,-139.829,-146.6426,-152.8371,-158.3708,-163.2182,-167.3708,-170.8371,-173.6426,-175.829,-177.4533,-178.5862,-179.3108,-179.7199,-179.9143,-180.0,-179.1402,-179.1485,-179.6322,-179.8934,-179.6911,-179.753,-179.9262,-179.9365,-179.8963,-179.9325,-180]
  let a=leaf.animate(angles.map((deg,i)=>({transform:'rotateY('+(dir*deg)+'deg)',offset:(i<=40?i*15:600+(i-40)*16)/776})),{duration:776,fill:'forwards'})
- a.finished.finally(()=>{busy=false;draw()})
+ a.finished.finally(()=>{busy=false;if(pendingQuery!==null){const term=pendingQuery;pendingQuery=null;filterSongs(term)}else draw()})
 }
 function select(name){
  if(!name)return
@@ -50,8 +70,20 @@ $('#stop').onclick=()=>{playing=false;now=null;time=0;update()}
 $('#play').onclick=()=>{if(!now)return select(picks.shift()||list[0]||songs[0]);playing=!playing;update()}
 $('#rand').onclick=()=>select(list[Math.floor(Math.random()*list.length)])
 $('#clear').onclick=()=>{picks=[];update()}
-$('.line').onsubmit=e=>{e.preventDefault();if(!busy){list=songs.filter(s=>s.toLowerCase().includes($('.line input').value.trim().toLowerCase()));page=0;draw()}}
-$('.line').onreset=()=>{if(!busy){list=songs;page=0;draw()}}
+$('#bigPlay').onclick=()=>$('#play').click()
+$('#bigRandom').onclick=()=>$('#rand').click()
+let pendingQuery=null
+function filterSongs(term){
+ query.value=$('.line input').value=term
+ if(busy){pendingQuery=term;return}
+ list=songs.filter(s=>s.toLowerCase().includes(term.trim().toLowerCase()))
+ page=0;draw()
+}
+for(const form of [$('.line'),$('#keySearch')]){
+ form.onsubmit=e=>{e.preventDefault();filterSongs(form.querySelector('input').value)}
+ form.onreset=()=>filterSongs('')
+ form.querySelector('input').onsearch=e=>{if(!e.target.value)filterSongs('')}
+}
 $('#zoom').onclick=e=>{let fig=$('#inside'),on=fig.classList.toggle('zoom');e.target.textContent=on?'Fit':'Enlarge';fig.scrollLeft=(fig.scrollWidth-fig.clientWidth)/2}
 for(let i=0;i<40;i++){let b=document.createElement('div');b.className='bubble';b.style[i%2?'left':'right']=(2+(i%5)*.8)+'%';b.style.animationDelay=-i*.73+'s';box.append(b)}
  function paint(){
