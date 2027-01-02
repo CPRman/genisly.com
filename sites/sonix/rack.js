@@ -1,0 +1,82 @@
+(()=>{
+const $=s=>document.querySelector(s),box=$('#box'),rack=$('#rack'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const songs='After Midnight|Copper Sky|Meridian|Vinyl Rain|Beneath the Pier|Last Ferry|Cobalt Avenue|Summer Circuit|Slow Signal|Homeward|Neon Orchard|Pine and Glass|Coast Highway|First Snow|Spin Cycle|City of Bridges|Deep Blue|Soft Landing|Signal Fire|Sunrise Drive|Meteor Garden|Tidal Pool|Velvet Sound|Amber Lane|Glass Harbor|Blue Hour|Past the Sound|Silver Lake|Echo Trail|Daybreak'.split('|')
+let list=songs,page=0,busy=false,now=songs[0],picks=[],playing=true,initial=true,time=0
+const pages=()=>Math.max(1,Math.ceil(list.length/10))
+function bank(n,side){
+ let b=document.createElement('div');b.className='bank'+(side?' right':'')
+ for(let i=0;i<5;i++){
+ let name=list[n*10+side*5+i],btn=document.createElement('button')
+ btn.className='song';btn.disabled=!name;btn.dataset.name=name||''
+ btn.innerHTML='<span>'+(name||'—')+'</span><i>'+('AB'[side])+(i+1)+'</i>'
+ btn.onclick=()=>{if(busy)return;if(initial||!playing||!now)select(name);else{picks.push(name);update()}}
+ b.append(btn)
+ }return b
+}
+function update(){
+ $('#screen').innerHTML=(now||'Choose a record')+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+'<br><span>Idle</span><br>Disconnected<br><span>Idle</span>'
+ $('#count').textContent=list.length?page+1+' / '+pages():'No matches'
+ $('#queue').innerHTML='UP NEXT · '+picks.length+' PICKS<br>'+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
+ $('#status').textContent=(list.length?'Rack '+(page+1)+' of '+pages():'No matches')+' · '+(now?(playing?'':'Paused · ')+now:'Stopped')+(picks.length?' · Next up '+picks[0]:'')
+ $('#play').textContent=playing?'PAUSE':'PLAY';box.classList.toggle('idle',!playing)
+ rack.querySelectorAll('.song').forEach(b=>b.classList.toggle('active',!!now&&b.dataset.name===now))
+}
+function draw(){rack.replaceChildren(bank(page,0),bank(page,1));update()}
+function flip(dir){
+ if(busy||pages()===1)return
+ let old=page;page=(page+dir+pages())%pages()
+ if(!motion)return draw()
+ busy=true
+ const f=dir>0,side=+f,leaf=document.createElement('div')
+ leaf.className='leaf'+(f?' forward':'');leaf.inert=true
+ const front=rack.children[side],back=bank(page,1-side)
+ front.replaceWith(bank(page,side));back.classList.add('back')
+ leaf.append(front,back);rack.append(leaf);update()
+ const angles=[0,-0.0857,-0.2801,-0.6892,-1.4138,-2.5467,-4.171,-6.3574,-9.1629,-12.6292,-16.7818,-21.6292,-27.1629,-33.3574,-40.171,-47.5467,-55.4138,-63.6892,-72.2801,-81.0857,-90.0,-98.9143,-107.7199,-116.3108,-124.5862,-132.4533,-139.829,-146.6426,-152.8371,-158.3708,-163.2182,-167.3708,-170.8371,-173.6426,-175.829,-177.4533,-178.5862,-179.3108,-179.7199,-179.9143,-180.0,-179.1402,-179.1485,-179.6322,-179.8934,-179.6911,-179.753,-179.9262,-179.9365,-179.8963,-179.9325,-180]
+ let a=leaf.animate(angles.map((deg,i)=>({transform:'rotateY('+(dir*deg)+'deg)',offset:(i<=40?i*15:600+(i-40)*16)/776})),{duration:776,fill:'forwards'})
+ a.finished.finally(()=>{busy=false;draw()})
+}
+function select(name){
+ if(!name)return
+ initial=false;now=name;playing=true;time=0;update()
+ if(motion){
+ $('.groove').animate([{translate:'0 -140%'},{translate:'0 -140%',offset:.33},{translate:'0 0',offset:.8},{translate:'0 -8%'},{translate:'0 0'}],680)
+ $('.arm').animate([{rotate:'0deg'},{rotate:'-48deg',offset:.23},{rotate:'-48deg',offset:.55},{rotate:'0deg'}],1300)
+ }}
+function skip(dir){if(dir===1&&picks.length)return select(picks.shift());select(songs[(songs.indexOf(now)+dir+songs.length)%songs.length])}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>flip(+b.dataset.go))
+document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>skip(+b.dataset.skip))
+$('#stop').onclick=()=>{playing=false;now=null;time=0;update()}
+$('#play').onclick=()=>{if(!now)return select(picks.shift()||list[0]||songs[0]);playing=!playing;update()}
+$('#rand').onclick=()=>select(list[Math.floor(Math.random()*list.length)])
+$('#clear').onclick=()=>{picks=[];update()}
+$('.line').onsubmit=e=>{e.preventDefault();if(!busy){list=songs.filter(s=>s.toLowerCase().includes($('.line input').value.trim().toLowerCase()));page=0;draw()}}
+$('.line').onreset=()=>{if(!busy){list=songs;page=0;draw()}}
+$('#zoom').onclick=e=>{let fig=$('#inside'),on=fig.classList.toggle('zoom');e.target.textContent=on?'Fit':'Enlarge';fig.scrollLeft=(fig.scrollWidth-fig.clientWidth)/2}
+for(let i=0;i<40;i++){let b=document.createElement('div');b.className='bubble';b.style[i%2?'left':'right']=(2+(i%5)*.8)+'%';b.style.animationDelay=-i*.73+'s';box.append(b)}
+draw();if(motion)setTimeout(()=>{if(initial&&playing&&time<3){select(now);initial=true}},1650)
+setInterval(()=>{if(playing){if(++time>=228)skip(1);else $('#screen').firstChild.textContent=now+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')}},1000)
+})()
+;(()=>{
+ const $=s=>document.querySelector(s),q=['Meridian','Blue Hour','Vinyl Rain','Copper Sky','Last Ferry']
+ let t=0,run=true
+ function paint(){
+ $('#playing').textContent='♫  '+q[0]
+ $('#tracks').replaceChildren()
+ q.slice(1).forEach((song,index)=>{
+ if(!song.toLowerCase().includes($('#find').value.toLowerCase()))return
+ let row=document.createElement('div');row.className='track';row.innerHTML='<i></i>'+song+'<button>'+(index?'Move up':'Up next')+'</button>'
+ let btn=row.querySelector('button');btn.disabled=!index;btn.onclick=()=>{
+ let from=row.getBoundingClientRect().top;q.splice(index+1,1);q.splice(1,0,song);paint()
+ let el=$('#tracks').firstChild
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{transform:'translateY('+(from-el.getBoundingClientRect().top)+'px)'},{transform:'none'}],360)
+ };$('#tracks').append(row)
+ })
+ if(!$('#tracks').children.length)$('#tracks').textContent='No upcoming titles match.'
+ }
+ $('#find').oninput=paint
+ $('#toggle').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Play'}
+ $('#next').onclick=()=>{q.push(q.shift());$('.pilot progress').value=t=0;paint()}
+ $('#drive').onclick=e=>{let on=$('.pilot').classList.toggle('drive');$('#mode').textContent=(on?'Android Auto':'Android')+' · Interactive illustration';e.target.textContent=on?'Back to phone':'Switch to Android Auto'}
+ setInterval(()=>{if(run){$('.pilot progress').value=++t;if(t>=30)$('#next').click()}},1000);paint()
+})()
