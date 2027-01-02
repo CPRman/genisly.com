@@ -16,7 +16,7 @@ function bank(n,side){
 function update(){paint()
  $('#screen').innerHTML=(now||'Choose a record')+' · '+Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+'<br><span>Idle</span><br>Disconnected<br><span>Idle</span>'
  $('#count').textContent=list.length?page+1+' / '+pages():'No matches'
- $('#queue').innerHTML='UP NEXT · '+picks.length+' PICKS<br>'+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
+ $('#queue').innerHTML='UP NEXT · '+picks.length+(picks.length===1?' PICK<br>':' PICKS<br>')+ (picks.length?picks.slice(0,3).join('<br>'):'Select A1 – B5')
  $('#status').textContent=(list.length?'Rack '+(page+1)+' of '+pages():'No matches')+' · '+(now?(playing?'':'Paused · ')+now:'Stopped')+(picks.length?' · Next up '+picks[0]:'')
  $('#play').textContent=playing?'PAUSE':'PLAY';box.classList.toggle('idle',!playing)
  rack.querySelectorAll('.song').forEach(b=>{b.classList.toggle('active',!!now&&b.dataset.name===now);b.classList.toggle('queued',picks.includes(b.dataset.name))})
@@ -41,7 +41,7 @@ function select(name){
  initial=false;now=name;playing=true;time=0;update()
  if(motion){
  $('.groove').animate([{translate:'0 -140%'},{translate:'0 -140%',offset:.33},{translate:'0 0',offset:.8},{translate:'0 -8%'},{translate:'0 0'}],680)
- $('.arm').animate([{rotate:'0deg'},{rotate:'-48deg',offset:.23},{rotate:'-48deg',offset:.55},{rotate:'0deg'}],1300)
+ $('.arm').animate([{rotate:'0deg'},{rotate:'19deg',offset:.23},{rotate:'19deg',offset:.55},{rotate:'0deg'}],1300)
  }}
 function skip(dir){if(dir===1&&picks.length)return select(picks.shift());select(songs[(songs.indexOf(now)+dir+songs.length)%songs.length])}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>flip(+b.dataset.go))
